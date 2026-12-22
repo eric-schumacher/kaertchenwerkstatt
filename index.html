@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f7f9"><title>Kärtchenwerkstatt</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20242a;background:#f6f7f9;--blue:#28598d;--green:#27774b;--red:#a63a36;--card:clamp(43px,5.3vw,64px);--gap:7px}*{box-sizing:border-box}body{margin:0;min-height:100dvh}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #6298d5;outline-offset:3px}.shell{max-width:1500px;margin:auto;padding:16px 22px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 0 15px;border-bottom:1px solid #dfe3e8}h1{font-size:clamp(19px,2.4vw,27px);margin:0;font-weight:650;letter-spacing:-.03em}.progress{font-size:15px;color:#545c65;font-weight:650;white-space:nowrap}main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}.panel{background:#fff;border:1px solid #dfe3e8;border-radius:12px;min-width:0;padding:16px}.section-title{font-size:15px;font-weight:650;margin:0;color:#505a67}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.subtle{background:none;border:0;color:#52606f;font-size:13px;font-weight:600;padding:8px;border-radius:6px}.subtle:hover{background:#eef1f4}.tray{position:relative;min-height:250px;background:#f5f7f9;border:1px solid #e5e9ef;border-radius:9px;overflow:hidden;touch-action:pan-y}.tile{width:var(--card);height:var(--card);border-radius:8px;background:#fff;border:1.5px solid #bac5d0;box-shadow:0 2px 0 #cfd7df;color:#1f2935;font-weight:650;font-size:clamp(17px,2.2vw,25px);display:flex;align-items:center;justify-content:center;flex:none;user-select:none;-webkit-user-select:none;touch-action:none;line-height:1;cursor:grab;padding:0;position:relative}.tile.word{font-size:clamp(11px,1.3vw,16px)}.tile.op{background:#edf4fc;border-color:#a9bfd9;color:#28598d;box-shadow:0 2px 0 #c5d5e6}.tile.paren{background:#f3eef9;border-color:#c3b4d9;color:#60468b;box-shadow:0 2px 0 #d9cfe6}.tray .tile{position:absolute}.tile.selected{outline:3px solid #538ed0;outline-offset:1px}.tile.drag-source{opacity:.28}.ghost{position:fixed;z-index:1000;pointer-events:none;box-shadow:0 10px 24px #17243730;transform:translate(-50%,-50%) scale(1.06);cursor:grabbing}.task{font-size:clamp(18px,2vw,24px);line-height:1.35;font-weight:650;margin:12px 0 18px;min-height:2.7em}.dropzone{min-height:143px;border:2px dashed #b8c5d2;border-radius:10px;background:#f6f8fa;padding:10px;display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:var(--gap);position:relative;transition:background .12s,border-color .12s;touch-action:pan-y}.dropzone.over{background:#e8f1fb;border-color:#5684bb}.dropzone.correct{border-color:#79b391;background:#f3faf6}.insert-before::before,.insert-after::after{content:"";position:absolute;top:-3px;bottom:-3px;width:3px;background:#367aca;border-radius:2px;z-index:3}.insert-before::before{left:-6px}.insert-after::after{right:-6px}.expression{min-height:49px;display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 3px;font-size:clamp(19px,2.5vw,29px);font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4}.expression.placeholder{font-size:14px;color:#89929e;font-weight:400}.feedback{min-height:46px;font-size:15px;line-height:1.4;color:#646b75;display:flex;align-items:center;padding:8px 0}.feedback.good{color:var(--green);font-weight:650}.feedback.bad{color:var(--red)}.answer{border-top:1px solid #e5e8ec;padding-top:14px;display:flex;gap:8px;align-items:center}.answer input{min-width:0;width:100%;padding:12px;font-size:20px;letter-spacing:.02em;border:1px solid #aeb8c3;border-radius:8px;background:#fff;color:#20242a}.answer input:disabled{background:#f5f6f8;border-color:#dfe3e8;color:#999}.primary{padding:13px 15px;background:#28598d;border:0;border-radius:8px;color:#fff;font-weight:650;white-space:nowrap}.primary:disabled,.primary[aria-disabled="true"]{background:#cbd2da;cursor:default}.hint{font-size:12px;color:#717a83;margin:9px 0 0}.resultbox{display:none;text-align:center;margin:15vh auto;max-width:430px;padding:30px;background:white;border:1px solid #dfe3e8;border-radius:12px}.resultbox h2{margin:0 0 12px;color:var(--green)}.resultbox p{margin:0 0 20px}.done main{display:none}.done .resultbox{display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){.shell{padding:12px 10px}.panel{padding:12px}main{gap:9px;grid-template-columns:1fr 1fr}.task{min-height:0;font-size:17px;margin:9px 0 12px}.panel-head{flex-wrap:wrap;gap:0}.section-title{font-size:13px}.answer{flex-wrap:wrap}.answer .primary{width:100%}.answer input{font-size:18px}.dropzone{padding:8px;min-height:105px}.feedback{font-size:13px}.hint{font-size:11px}}@media(max-width:460px){:root{--card:44px;--gap:6px}main{grid-template-columns:1fr}.task{font-size:19px}.board-panel{order:0}.task-panel{order:1}.tray{min-height:0}.panel-head{flex-wrap:nowrap}.answer{flex-wrap:nowrap}.answer .primary{width:auto}.dropzone{min-height:104px}.expression{min-height:39px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.shell{width:100%;max-width:none;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.panel{display:flex;flex-direction:column;min-height:0}
+.tray{flex:1;min-height:0;width:100%}
+.tile{font-size:clamp(16px,calc(var(--card)*.39),35px)}
+.dropzone{flex:1;min-height:150px;align-content:flex-start}
+.task{min-height:0}
+.expression,.feedback,.answer{flex:none}
+@media(max-width:520px){main{grid-template-columns:1fr;flex:0 0 auto}.tray{flex:none}.dropzone{flex:none;min-height:120px}.task-panel{min-height:0}.shell{min-height:100dvh}.tile{font-size:clamp(16px,calc(var(--card)*.39),29px)}}
+.dropzone{flex-wrap:nowrap;overflow:hidden;gap:var(--placed-gap,7px)}
+.dropzone .tile{min-width:0;width:var(--placed-card,var(--card));height:var(--placed-card,var(--card));font-size:calc(var(--placed-card,var(--card)) * .39);border-width:clamp(.5px,calc(var(--placed-card,var(--card)) * .025),1.5px);border-radius:clamp(2px,calc(var(--placed-card,var(--card)) * .12),8px);box-shadow:0 clamp(.5px,calc(var(--placed-card,var(--card)) * .03),2px) 0 #cfd7df}
+</style></head>
+<body><div class="shell" id="app"><header><h1>Kärtchenwerkstatt</h1><div class="progress" id="progress"></div></header><main>
+<section class="panel board-panel"><div class="panel-head"><h2 class="section-title">Kärtchen</h2><button class="subtle" id="reset" type="button">Neu legen</button></div><div class="tray" id="tray" aria-label="Verfügbare Kärtchen"></div><p class="hint">Zahlenkärtchen direkt nebeneinander ergeben eine neue Zahl.</p></section>
+<section class="panel task-panel"><div class="section-title" id="taskNumber"></div><h2 class="task" id="task"></h2><div id="dropzone" class="dropzone" aria-label="Aufgabe legen"></div><div id="expression" class="expression placeholder">Deine gelegte Aufgabe</div><div class="feedback" id="feedback" aria-live="polite"></div><form class="answer" id="answerForm"><label for="answer" class="sr">Ergebnis</label><input id="answer" type="text" inputmode="text" autocomplete="off" placeholder="Ergebnis" disabled><button id="check" class="primary" aria-disabled="true">Prüfen</button></form></section>
+</main><section class="resultbox"><h2>Geschafft!</h2><p>Du hast alle 10 Aufgaben gelöst.</p><button id="restart" class="primary">Noch einmal</button></section></div>
+<script>
+'use strict';
+// Every physical card has its own ID, including duplicate numbers and symbols.
+const labels=['(',')','(',')','+','+','+','+','−','−','−','−','12','7','200','20','·','7','6','41','27','76','6','15','4','39','18','19','1','2','3','5','8','9','10','0','5','14','9','·','·',':'];
+const cards=labels.map((label,id)=>({id,label,value:label,kind:/^\d+$/.test(label)?'number':label==='('||label===')'?'paren':'op'}));
+const tasks=[
+ 'Lege eine Additionsaufgabe mit dem Ergebnis 250.',
+ 'Lege eine Subtraktionsaufgabe mit der Differenz 0.',
+ 'Lege eine Aufgabe mit einem Klammerpaar.',
+ 'Lege eine Aufgabe mit einem Klammerpaar, zwei Pluszeichen und einem Minuszeichen.',
+ 'Lege eine Aufgabe mit zwei getrennten Klammerpaaren.',
+ 'Lege eine Aufgabe mit vier Pluszeichen und vier Minuszeichen.',
+ 'Lege eine Aufgabe mit zwei Klammerpaaren und dem Ergebnis 20.',
+ 'Lege eine Aufgabe, in der nur gerade Zahlen vorkommen. Ist auch das Ergebnis gerade?',
+ 'Lege eine Aufgabe, bei der ein Klammerpaar vollständig in einem anderen liegt.',
+ 'Lege eine Aufgabe, in der du mindestens 20 Kärtchen verwendest.'
+];
+const $=id=>document.getElementById(id), tray=$('tray'), drop=$('dropzone'), answer=$('answer'), check=$('check'), feedback=$('feedback');
+let index=0,placed=[],positions=new Map(),selected=null,drag=null,valid=null,advancing=false,feedbackTimer=null,skipPresses=0;
+const abs=n=>n<0n?-n:n;
+function gcd(a,b){a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a||1n}
+function rat(n,d=1n){if(d===0n)throw Error('Durch 0 darfst du nicht teilen.');if(d<0n){n=-n;d=-d}const g=gcd(n,d);return {n:n/g,d:d/g}}
+function add(a,b){return rat(a.n*b.d+b.n*a.d,a.d*b.d)}function sub(a,b){return rat(a.n*b.d-b.n*a.d,a.d*b.d)}function mul(a,b){return rat(a.n*b.n,a.d*b.d)}function div(a,b){return rat(a.n*b.d,a.d*b.n)}function equal(a,b){return a.n===b.n&&a.d===b.d}
+function tokenize(ids){const tokens=[];for(const id of ids){const c=cards[id];if(c.kind==='number'&&tokens.length&&/^\d+$/.test(tokens.at(-1))){tokens[tokens.length-1]+=c.value}else tokens.push(c.value)}return tokens}
+function evaluate(tokens){
+  let i=0,ops=0;
+  function atom(){const t=tokens[i++];
+    if(t==='('){if(tokens[i]===')')throw Error('In der Klammer fehlt eine Zahl.');const v=expr();if(tokens[i]!==')')throw Error('Schließe die geöffnete Klammer.');i++;return v}
+    if(t&&/^\d+$/.test(t)){if(t.length>1&&t.startsWith('0'))throw Error('Eine Zahl darf nicht mit 0 beginnen.');return rat(BigInt(t))}
+    if(t===')')throw Error('Vor der schließenden Klammer fehlt eine Zahl.');
+    if(t===undefined)throw Error('Am Ende fehlt eine Zahl oder ein Klammerausdruck.');
+    throw Error('Hier fehlt eine Zahl zwischen den Rechenzeichen.');
+  }
+  function term(){let a=atom();while(tokens[i]==='·'||tokens[i]===':'){const t=tokens[i++],b=atom();a=t==='·'?mul(a,b):div(a,b);ops++}return a}
+  function expr(){let a=term();while(tokens[i]==='+'||tokens[i]==='−'){const t=tokens[i++],b=term();a=t==='+'?add(a,b):sub(a,b);ops++}return a}
+  const value=expr();if(i!==tokens.length){if(tokens[i]===')')throw Error('Du hast eine schließende Klammer zu viel.');throw Error('Zwischen diesen Kärtchen fehlt ein Rechenzeichen.')}
+  if(!ops)throw Error('Es fehlt noch ein Rechenzeichen.');return value;
+}
+function readable(t){return t.map((v,i)=>v==='('? (i&&['+', '−','·',':'].includes(t[i-1])?'(':'('):v===')'?')':['+','−','·',':'].includes(v)?' '+v+' ':v).join('')}
+function inspect(ids,taskIndex,prior=null){
+  if(!ids.length)return {ok:false,msg:''};
+  const t=tokenize(ids),count=s=>t.filter(v=>v===s).length;
+  if(t.some(v=>/^0[0-9]+$/.test(v)))return {ok:false,msg:'Eine Zahl darf nicht mit 0 beginnen.'};
+  if(t.some((v,i)=>v===')'&&t[i+1]==='('))return {ok:false,msg:'Zwischen der schließenden und der öffnenden Klammer fehlt ein Rechenzeichen.'};
+  let value;try{value=evaluate(t)}catch(e){return {ok:false,msg:e.message}}
+  if(value.n<0n)return {ok:false,msg:'Das Ergebnis ist negativ. Lege die Kärtchen so, dass das Ergebnis mindestens 0 ist.'};
+  if(value.d!==1n)return {ok:false,msg:'Es kommt eine Kommazahl oder ein Bruch heraus. Das Ergebnis muss eine ganze Zahl sein.'};
+  const plus=count('+'),minus=count('−'),pairs=count('(');let depth=0,maxDepth=0;
+  for(const v of t){if(v==='(')maxDepth=Math.max(maxDepth,++depth);else if(v===')')depth--}
+  const allAdd=plus>0&&t.every(v=>/^\d+$/.test(v)||v==='+');
+  const allSub=minus>0&&t.every(v=>/^\d+$/.test(v)||v==='−');
+  // Signatures treat reordered addends as the same addition, not a new task.
+  const canonical=allAdd?t.filter(v=>v!=='+').map(v=>BigInt(v).toString()).sort().join('+'):t.join(' ');
+  const numberOf=(n,required,singular,plural)=>n===required?'':n<required?`Es ${required-n===1?'fehlt':'fehlen'} noch ${required-n===1?'ein':required-n} ${required-n===1?singular:plural}.`:`Du hast ${n-required===1?'ein':n-required} ${n-required===1?singular:plural} zu viel.`;
+  const pairMessage=n=>numberOf(pairs,n,'Klammerpaar','Klammerpaare');
+  let msg='';
+  switch(taskIndex){
+    case 0: if(!allAdd)msg='Verwende nur Zahlen und Pluszeichen.';else if(!equal(value,rat(250n)))msg='Die Summe muss 250 ergeben.';else if(prior&&prior.canonical===canonical)msg='Eine Tauschaufgabe zählt nicht als neue Addition.';break;
+    case 1: if(!allSub)msg='Verwende nur Zahlen und Minuszeichen.';else if(!equal(value,rat(0n)))msg='Die Differenz muss 0 ergeben.';break;
+    case 2: msg=pairMessage(1);break;
+    case 3: msg=pairMessage(1)||numberOf(plus,2,'Pluszeichen','Pluszeichen')||numberOf(minus,1,'Minuszeichen','Minuszeichen');break;
+    case 4: msg=pairMessage(2)||(maxDepth!==1?'Die beiden Klammerpaare müssen getrennt voneinander liegen.':'');break;
+    case 5: msg=numberOf(plus,4,'Pluszeichen','Pluszeichen')||numberOf(minus,4,'Minuszeichen','Minuszeichen');break;
+    case 6: msg=pairMessage(2)||(!equal(value,rat(20n))?'Das Ergebnis muss 20 sein.':'');break;
+    case 7: if(t.some(v=>/^\d+$/.test(v)&&BigInt(v)%2n!==0n))msg='Mindestens eine Zahl ist ungerade. Verwende nur gerade Zahlen.';break;
+    case 8: msg=pairMessage(2)||(maxDepth!==2?'Lege ein Klammerpaar vollständig in das andere.':'');break;
+    case 9: {const missing=20-new Set(ids).size;if(missing>0)msg=`Verwende noch ${missing} ${missing===1?'Kärtchen':'Kärtchen'}.`;break;}
+  }
+  return {ok:!msg,msg:msg||(taskIndex<2?'Das passt! Gib das Ergebnis direkt ein.':'Das passt! Löse die Aufgabe jetzt im Heft.'),value,canonical,display:readable(t)};
+}
+function parseAnswer(s){s=s.trim().replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.');if(/^[+-]?\d+\/[+-]?\d+$/.test(s)){const [n,d]=s.split('/');return rat(BigInt(n),BigInt(d))}if(!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s))throw Error('Gib eine Zahl ein.');const neg=s[0]==='-';s=s.replace(/^[+-]/,'');const [whole,dec='']=s.split('.');return rat((neg?-1n:1n)*BigInt((whole||'0')+dec),10n**BigInt(dec.length))}
+function layoutTray(reset=false){
+  const w=tray.clientWidth;if(!w)return;
+  const compact=innerWidth<=520,pad=10,gap=8;
+  const availableH=compact?Math.max(245,Math.min(innerHeight*.46,w*1.04)):Math.max(260,innerHeight-tray.getBoundingClientRect().top-54);
+  let best={cols:1,rows:cards.length,size:0};
+  for(let cols=1;cols<=cards.length;cols++){
+    const rows=Math.ceil(cards.length/cols),size=Math.min((w-2*pad-gap*(cols-1))/cols,(availableH-2*pad-gap*(rows-1))/rows,compact?72:120);
+    if(size>best.size)best={cols,rows,size};
+  }
+  let {cols,rows,size}=best;
+  if(size<42){size=42;cols=Math.max(1,Math.floor((w-2*pad+gap)/(size+gap)));rows=Math.ceil(cards.length/cols)}
+  size=Math.floor(size);document.documentElement.style.setProperty('--card',`${size}px`);
+  const minimum=rows*size+(rows-1)*gap+2*pad;
+  tray.style.minHeight=minimum+'px';tray.style.height=compact?minimum+'px':'';
+  const h=tray.clientHeight;
+  if(reset)positions.clear();
+  for(const c of cards){if(!positions.has(c.id)){
+    const row=Math.floor(c.id/cols),col=c.id%cols,numberInRow=Math.min(cols,cards.length-row*cols);
+    const x=numberInRow===1?(w-size)/2:pad+col*(w-2*pad-size)/(numberInRow-1);
+    const y=rows===1?(h-size)/2:pad+row*(h-2*pad-size)/(rows-1);
+    positions.set(c.id,{x:x/Math.max(1,w-size),y:y/Math.max(1,h-size)});
+  }}
+  for(const el of tray.querySelectorAll('.tile')){const p=positions.get(+el.dataset.id);el.style.left=Math.max(0,Math.min(w-size,p.x*(w-size)))+'px';el.style.top=Math.max(0,Math.min(h-size,p.y*(h-size)))+'px'}
+}
+function fitPlaced(){
+  const n=placed.length,style=getComputedStyle(drop),w=drop.clientWidth-parseFloat(style.paddingLeft||0)-parseFloat(style.paddingRight||0);
+  if(!w)return;
+  const base=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--card'))||60;
+  const gap=n>1?Math.max(.5,Math.min(7,w/(n*10))):0;
+  const size=n?Math.min(base,(w-1-gap*(n-1))/n):base;
+  drop.style.setProperty('--placed-gap',`${gap}px`);
+  drop.style.setProperty('--placed-card',`${Math.max(1,size)}px`);
+}
+function makeTile(id){const c=cards[id],el=document.createElement('button');el.type='button';el.className='tile '+(c.kind==='number'?'':c.kind)+(c.label.length>3?' word':'');el.textContent=c.label;el.dataset.id=id;el.setAttribute('aria-label','Kärtchen '+c.label);if(selected===id)el.classList.add('selected');el.addEventListener('pointerdown',startDrag);el.addEventListener('click',e=>{if(e.detail===0)tapCard(id)});return el}
+function render(){tray.replaceChildren();drop.replaceChildren();const used=new Set(placed);for(const c of cards)if(!used.has(c.id))tray.append(makeTile(c.id));for(const id of placed)drop.append(makeTile(id));layoutTray();fitPlaced();update()}
+function message(msg,type=''){feedback.textContent=msg;feedback.className='feedback '+type}
+function update(){const t=tokenize(placed),expr=$('expression');expr.textContent=t.length?readable(t):'Deine gelegte Aufgabe';expr.classList.toggle('placeholder',!t.length);valid=inspect(placed,index);drop.classList.toggle('correct',valid.ok);answer.disabled=!valid.ok||advancing;check.setAttribute('aria-disabled',String(answer.disabled));message(valid.msg,valid.ok?'good':'');if(!valid.ok)answer.value=''}
+function setTask(){ $('progress').textContent=`${index+1} / ${tasks.length}`;$('taskNumber').textContent=`Aufgabe ${index+1}`;$('task').textContent=tasks[index];placed=[];selected=null;positions.clear();answer.value='';advancing=false;skipPresses=0;render();layoutTray(true);fitPlaced()}
+function advanceTask(){clearTimeout(feedbackTimer);skipPresses=0;if(index===tasks.length-1){$('app').classList.add('done');$('progress').textContent='10 / 10'}else{index++;setTask()}}
+function select(id){selected=id;document.querySelectorAll('.tile').forEach(el=>el.classList.toggle('selected',+el.dataset.id===id))}
+function tapCard(id){if(advancing)return;if(selected!==null&&selected!==id&&placed.includes(id)){moveRight(selected,placed.indexOf(id));return}select(selected===id?null:id)}
+function moveRight(id,at){if(advancing)return;const old=placed.indexOf(id);if(old>=0){placed.splice(old,1);if(old<at)at--}placed.splice(Math.max(0,Math.min(placed.length,at)),0,id);selected=null;answer.value='';render()}
+function moveLeft(id,x,y){if(advancing)return;const old=placed.indexOf(id);if(old>=0)placed.splice(old,1);const r=tray.getBoundingClientRect(),size=tray.querySelector('.tile')?.offsetWidth||drop.querySelector('.tile')?.offsetWidth||50;positions.set(id,{x:Math.max(0,Math.min(1,(x-r.left-size/2)/Math.max(1,r.width-size))),y:Math.max(0,Math.min(1,(y-r.top-size/2)/Math.max(1,r.height-size)))});selected=null;answer.value='';render()}
+function contains(rect,x,y){return x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom}
+function insertion(x,y){const els=[...drop.querySelectorAll('.tile')];if(!els.length)return 0;for(let i=0;i<els.length;i++){const r=els[i].getBoundingClientRect();if(y<r.top-3)return i;if(y<=r.bottom+3&&x<r.left+r.width/2)return i}return els.length}
+function clearMarkers(){drop.classList.remove('over');drop.querySelectorAll('.tile').forEach(e=>e.classList.remove('insert-before','insert-after'))}
+function markInsertion(x,y){clearMarkers();if(!contains(drop.getBoundingClientRect(),x,y))return;drop.classList.add('over');const els=[...drop.querySelectorAll('.tile')],n=insertion(x,y);if(els[n])els[n].classList.add('insert-before');else if(els.length)els.at(-1).classList.add('insert-after')}
+function startDrag(e){if(advancing||drag||e.button!==0)return;e.preventDefault();const el=e.currentTarget;drag={id:+el.dataset.id,el,pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,ghost:null};el.setPointerCapture(e.pointerId);el.addEventListener('pointermove',onMove);el.addEventListener('pointerup',endDrag);el.addEventListener('pointercancel',cancelDrag);el.addEventListener('lostpointercapture',cancelDrag)}
+function onMove(e){if(!drag||e.pointerId!==drag.pointer)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;if(!drag.moved){drag.moved=true;drag.ghost=drag.el.cloneNode(true);drag.ghost.classList.add('ghost');drag.ghost.removeAttribute('tabindex');drag.ghost.setAttribute('aria-hidden','true');document.body.append(drag.ghost);drag.el.classList.add('drag-source')}drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';markInsertion(e.clientX,e.clientY)}
+function tidyDrag(){if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag-source');d.el.removeEventListener('pointermove',onMove);d.el.removeEventListener('pointerup',endDrag);d.el.removeEventListener('pointercancel',cancelDrag);d.el.removeEventListener('lostpointercapture',cancelDrag);d.ghost?.remove();clearMarkers();return d}
+function endDrag(e){if(!drag||e.pointerId!==drag.pointer)return;const d=tidyDrag();if(!d.moved){tapCard(d.id);return}const x=e.clientX,y=e.clientY;if(contains(drop.getBoundingClientRect(),x,y))moveRight(d.id,insertion(x,y));else if(contains(tray.getBoundingClientRect(),x,y))moveLeft(d.id,x,y)}
+function cancelDrag(e){if(drag&&e.pointerId===drag.pointer)tidyDrag()}
+drop.addEventListener('click',e=>{if(e.target===drop&&selected!==null)moveRight(selected,insertion(e.clientX,e.clientY))});tray.addEventListener('click',e=>{if(e.target===tray&&selected!==null)moveLeft(selected,e.clientX,e.clientY)});
+$('reset').addEventListener('click',()=>{if(!advancing){placed=[];positions.clear();selected=null;answer.value='';render();layoutTray(true);fitPlaced()}});
+// Teacher shortcut: six uninterrupted presses of the inactive check button.
+document.addEventListener('pointerdown',e=>{if(!check.contains(e.target))skipPresses=0},true);
+check.addEventListener('click',e=>{if(check.getAttribute('aria-disabled')==='true'){e.preventDefault();if(advancing)return;if(++skipPresses===6)advanceTask()}else skipPresses=0});
+$('answerForm').addEventListener('submit',e=>{e.preventDefault();if(!valid?.ok||advancing)return;let entered;try{entered=parseAnswer(answer.value)}catch(e){message('Gib ein Ergebnis ein. Bei Brüchen z. B. 1/2.','bad');return}if(!equal(entered,valid.value)){message('Das Ergebnis stimmt noch nicht. Rechne noch einmal nach.','bad');return}advancing=true;answer.disabled=true;check.setAttribute('aria-disabled','true');message('Richtig! ✓','good');feedbackTimer=setTimeout(advanceTask,850)});
+$('restart').addEventListener('click',()=>{clearTimeout(feedbackTimer);index=0;$('app').classList.remove('done');setTask()});
+let lastWidth=0,lastHeight=0;new ResizeObserver(()=>{const w=tray.clientWidth,h=tray.clientHeight;if(!w)return;const changed=Math.abs(w-lastWidth)>2;const heightChanged=Math.abs(h-lastHeight)>2;lastWidth=w;lastHeight=h;if(changed||heightChanged){layoutTray(changed);fitPlaced()}}).observe(tray);
+window.addEventListener('resize',()=>{if(!$('app').classList.contains('done')){layoutTray(true);fitPlaced()}});
+setTask();
+</script></body></html>
